@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AWS Project Demo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Secure AWS Web Project</h1>
+  <nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('services')">Services</a>
+    <a onclick="showSection('contact')">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="section active">
+  <h2>Home</h2>
+  <p>
+    This website is hosted on a private EC2 instance behind an Application Load
+    Balancer. It uses NAT Gateway for outbound internet access and a Bastion Host
+    for secure administration.
+  </p>
+  <button onclick="showMessage()">Test JS</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <h2>About This Project</h2>
+  <p>
+    This project demonstrates real-world AWS architecture using VPC, public and
+    private subnets, EC2, ALB, NAT Gateway, Bastion Host, IAM roles, and S3.
+  </p>
+  <ul>
+    <li>Custom VPC</li>
+    <li>Private EC2 (No Public IP)</li>
+    <li>Application Load Balancer</li>
+    <li>NAT Gateway</li>
+    <li>Bastion Host</li>
+  </ul>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <h2>Services</h2>
+  <p>Below are the core services used in this deployment:</p>
+
+  <table>
+    <tr>
+      <th>Service</th>
+      <th>Purpose</th>
+    </tr>
+    <tr>
+      <td>EC2</td>
+      <td>Host Apache Web Server</td>
+    </tr>
+    <tr>
+      <td>S3</td>
+      <td>Static Content Storage</td>
+    </tr>
+    <tr>
+      <td>IAM</td>
+      <td>Secure Access Control</td>
+    </tr>
+    <tr>
+      <td>ALB</td>
+      <td>Traffic Routing</td>
+    </tr>
+  </table>
+
+  <button onclick="toggleTheme()">Toggle Theme</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <h2>Contact</h2>
+  <form onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="email" id="email" placeholder="Your Email">
+    <textarea id="message" placeholder="Your Message"></textarea>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="result"></p>
+</section>
+
+<footer>
+  <p>© 2026 AWS Secure Project</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
